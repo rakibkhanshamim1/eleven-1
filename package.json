@@ -1,5 +1,5 @@
 {
-  "name": "-",
+  "name": "nexplain",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -22,5 +22,6 @@
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
-  }
+  },
+  "description": "NExplain — full-stack AI audio platform (ElevenLabs-compatible)"
 }

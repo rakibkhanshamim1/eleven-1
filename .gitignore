@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local env — real secrets never get committed
+.env
+.env.local
+.env*.local
+
+# ...but the annotated template must be committed
+!.env.example
+
+# generated audio scratch
+/public/generated

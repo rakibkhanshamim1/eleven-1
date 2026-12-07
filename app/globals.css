@@ -1,26 +1,224 @@
 @import "tailwindcss";
 
+@theme {
+  /* ---- surfaces (light) ---- */
+  --color-canvas: #fafafa;
+  --color-card: #ffffff;
+  --color-sunken: #f4f4f5;
+  --color-muted: #ededf0;
+
+  /* ---- borders ---- */
+  --color-line: #e5e5e8;
+  --color-line-strong: #d4d4d8;
+
+  /* ---- foreground / text ---- */
+  --color-fg: #09090b;
+  --color-fg-soft: #3f3f46;
+  --color-fg-muted: #52525b;
+  --color-fg-dim: #71717a;
+  --color-fg-faint: #a1a1aa;
+
+  /* ---- accent: near-black, the way ElevenLabs does primary actions ---- */
+  --color-accent-400: #3f3f46;
+  --color-accent-500: #09090b;
+  --color-accent-600: #000000;
+
+  /* ---- status, tuned for a light background ---- */
+  --color-mint-400: #0f8f63;
+  --color-amber-400: #b45309;
+  --color-rose-400: #dc2626;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --radius-xl2: 14px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* `html` needs a definite height so `min-h-full` on <body> can resolve.
+   <body> itself must NOT get a fixed height: it is a flex column, and a fixed
+   height lets flex items shrink — an item with `overflow: hidden` has an
+   automatic minimum size of 0, so full-bleed hero sections collapsed to 1px. */
+html {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+::selection {
+  background: #09090b;
+  color: #fff;
+}
+
+/* ---------- scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 999px;
+  border: 2px solid var(--color-canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b4b4bb;
+}
+
+/* ---------- component classes ---------- */
+/* Defined with @utility (not @layer components) so they can be composed with
+   @apply by each other and overridden with ! modifiers at call sites. */
+
+@utility nx-card {
+  @apply rounded-[14px] border border-line bg-card;
+}
+
+@utility nx-input {
+  @apply w-full rounded-[10px] border border-line bg-card px-3 py-2 text-sm text-fg
+    placeholder:text-fg-faint outline-none transition
+    focus:border-fg-dim focus:ring-2 focus:ring-fg/10 disabled:opacity-50;
+}
+
+@utility nx-select {
+  @apply nx-input;
+}
+
+@utility nx-textarea {
+  @apply nx-input resize-y leading-relaxed;
+}
+
+@utility nx-label {
+  @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.08em] text-fg-dim;
+}
+
+@utility nx-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2 text-sm font-medium
+    transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility nx-btn-primary {
+  @apply nx-btn bg-fg text-white hover:bg-fg-soft;
+}
+
+@utility nx-btn-accent {
+  @apply nx-btn bg-fg text-white hover:bg-fg-soft;
+}
+
+@utility nx-btn-ghost {
+  @apply nx-btn border border-line bg-card text-fg-soft hover:border-line-strong hover:bg-sunken;
+}
+
+@utility nx-btn-danger {
+  @apply nx-btn border border-rose-400/25 bg-rose-400/[0.06] text-rose-400 hover:bg-rose-400/[0.12];
+}
+
+@utility nx-chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-line bg-sunken px-2.5 py-1
+    text-[11px] font-medium text-fg-muted;
+}
+
+@utility nx-link {
+  @apply text-fg underline underline-offset-4 decoration-fg-faint hover:decoration-fg;
+}
+
+/* ---------- range sliders ---------- */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e4e4e7;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -5px;
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: #09090b;
+  border: none;
+  box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e4e4e7;
+}
+input[type="range"]::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border: none;
+  border-radius: 999px;
+  background: #09090b;
+}
+
+/* ---------- audio element ---------- */
+audio {
+  width: 100%;
+  height: 38px;
+}
+
+/* ---------- animations ---------- */
+@keyframes nx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.nx-spin {
+  animation: nx-spin 0.7s linear infinite;
+}
+
+@keyframes nx-pulse-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes nx-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.nx-fade-up {
+  animation: nx-fade-up 0.25s ease-out both;
+}
+
+.nx-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.nx-glow {
+  background: radial-gradient(60% 60% at 50% 0%, rgba(9, 9, 11, 0.05) 0%, transparent 70%);
+}
+
+/* soft elevation used by the composer card */
+.nx-elevate {
+  box-shadow:
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 8px 24px -12px rgba(9, 9, 11, 0.12);
 }
